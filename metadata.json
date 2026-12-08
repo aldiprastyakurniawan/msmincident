@@ -1,0 +1,6 @@
+{
+  "name": "MSM Incident Management System",
+  "description": "Sistem pencatatan, pemantauan insiden HSE, monitoring RTP, dan rasio tongkang PT Meta Sedaya Mineral yang tersinkronisasi real-time antar komputer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

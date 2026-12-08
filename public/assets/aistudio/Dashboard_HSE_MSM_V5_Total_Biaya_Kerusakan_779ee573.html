@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSM | Incident Management System</title>
+<style>
+:root{--navy:#102a56;--blue:#2463b5;--sky:#eaf2fc;--ink:#17243a;--muted:#6b7890;--line:#e2e8f0;--bg:#f4f7fb;--green:#16865b;--red:#c83e4d;--amber:#d8891c;--shadow:0 8px 26px rgba(23,44,77,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 15% 15%,#3978c5 0,#153765 42%,#0c1e3c 100%);padding:20px}.login-card{background:white;border-radius:20px;padding:34px;width:min(420px,100%);box-shadow:0 25px 80px #06152d66}.brandmark{width:52px;height:52px;border-radius:14px;background:#e8f1ff;color:var(--blue);display:grid;place-items:center;font-size:25px;font-weight:900}.login h1{font-size:23px;margin:20px 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:750;color:#46546b}.field input,.field select,.field textarea,.toolbar input,.toolbar select{border:1px solid #d8e0eb;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;width:100%}.field input:focus,.field select:focus,.field textarea:focus{border-color:#5b8ed2;box-shadow:0 0 0 3px #2463b51a}.primary{background:var(--blue);color:white}.secondary{background:#edf3fb;color:#214e89}.danger{background:#fff0f1;color:#b52f40}.mutedbtn{background:#f1f4f8;color:#44536b}.login .primary{width:100%;margin-top:8px;padding:12px}.hint{font-size:11px;color:#8792a5;margin-top:15px}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#10264b;color:#dce8fa;padding:22px 16px;display:flex;flex-direction:column;z-index:5}.logo{display:flex;align-items:center;gap:11px;padding:4px 9px 25px;border-bottom:1px solid #ffffff20}.logo-icon{width:38px;height:38px;border-radius:11px;background:#2b66b5;display:grid;place-items:center;font-weight:900;font-size:19px}.company-logo-wrap{width:76px;height:48px;flex:0 0 76px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;padding:3px;overflow:hidden}.company-logo{display:block;width:100%;height:100%;object-fit:contain}.logo strong{display:block;font-size:14px;letter-spacing:.3px}.logo small{font-size:10px;color:#9fb4d2}.navlabel{font-size:10px;color:#8197b9;letter-spacing:1.4px;font-weight:800;padding:24px 10px 9px}.nav button{width:100%;text-align:left;background:transparent;color:#bdcce2;padding:12px;border-radius:9px;margin:2px 0;font-size:13px}.nav button.active,.nav button:hover{background:#234675;color:white}.nav button span{display:inline-block;width:25px}.sidebottom{margin-top:auto;border-top:1px solid #ffffff20;padding:15px 8px;font-size:11px;color:#91a6c4;line-height:1.7}
+.main{margin-left:245px;min-height:100vh}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.userbox{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;background:#e7f0ff;color:#1f5ba7;border-radius:50%;display:grid;place-items:center;font-weight:800}.content{padding:27px 30px;max-width:1600px;margin:auto}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}.pagehead h1{font-size:24px;margin:0 0 6px;letter-spacing:-.5px}.pagehead p{margin:0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;background:white;border:1px solid var(--line);padding:13px;border-radius:12px;margin-bottom:18px;box-shadow:var(--shadow)}.filters select,.filters input{width:auto;min-width:145px;border:1px solid var(--line);border-radius:8px;padding:9px;background:white;font-size:12px}.filters .search{flex:1;min-width:180px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-17px;top:-23px;width:76px;height:76px;background:var(--tint,#eaf2fc);border-radius:50%}.stat .label{font-size:11px;color:var(--muted);font-weight:700}.stat .num{font-size:29px;font-weight:800;margin:9px 0 4px;letter-spacing:-1px}.stat .foot{font-size:10px;color:#8792a5}.stat .ico{position:absolute;right:16px;top:16px;z-index:1;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:13px;margin:0 0 3px}.panel .desc{font-size:10px;color:var(--muted);margin-bottom:14px}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+.chart{height:225px;position:relative}.chart canvas{width:100%;height:100%}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}th{background:#f5f8fc;color:#58667d;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.4px}th,td{padding:12px 13px;border-bottom:1px solid #edf1f6}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfe}.pill{padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#eef3fa;color:#35577e}.pill.red{background:#fff0f1;color:#bd3342}.pill.orange{background:#fff5e7;color:#a7650d}.pill.green{background:#eaf8f1;color:#14784f}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}.formgrid .wide{grid-column:span 3}.formgrid textarea{min-height:85px;resize:vertical}.sectiontitle{grid-column:span 3;border-bottom:1px solid var(--line);padding:10px 0 4px;margin-top:6px;font-size:11px;color:#285a98;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}.toast{position:fixed;right:22px;bottom:22px;background:#142c50;color:white;padding:12px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);z-index:20}
+.modalback{position:fixed;inset:0;background:#0c1c32a6;display:grid;place-items:center;padding:18px;z-index:15}.modal{background:white;border-radius:15px;padding:23px;width:min(780px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.modalhead h2{font-size:18px;margin:0}.close{background:#f0f3f7;color:#526078}
+
+.unit-resume-card{border:1px solid #e4ebf4;border-radius:10px;overflow:hidden;background:#fff;text-align:center;min-width:0}
+.unit-resume-card .unit-name{background:#123d83;color:#fff;padding:7px 5px;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.unit-resume-card .unit-value{padding:10px 5px;font-size:20px;font-weight:850;color:#142b4c}
+.unit-resume-card .unit-icon{font-size:23px;padding:9px 0 2px}
+@media(max-width:700px){#unitResume{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.note{background:#fff8e9;border:1px solid #f3dfb5;color:#805916;padding:11px 13px;border-radius:9px;font-size:11px;line-height:1.5;margin:12px 0}
+@media(max-width:1050px){.sidebar{width:205px}.main{margin-left:205px}.cards{grid-template-columns:repeat(2,1fr)}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}}
+@media(max-width:700px){.sidebar{position:static;width:100%;height:auto;padding:12px}.logo{padding-bottom:10px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;padding:9px}.main{margin-left:0}.topbar{height:56px;padding:0 15px}.content{padding:18px 13px}.pagehead{display:block}.actions{margin-top:14px}.cards{gap:9px}.stat{padding:13px}.stat .num{font-size:24px}.formgrid{grid-template-columns:1fr}.formgrid .wide,.sectiontitle{grid-column:span 1}}
+
+.multi-entry-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+.multi-entry-row{display:flex;gap:8px;align-items:center}
+.multi-entry-row input{flex:1;min-width:0}
+.multi-entry-row button{white-space:nowrap}
+.add-entry-btn{margin-top:2px;align-self:flex-start}
+</style>
+</head>
+<body>
+<div id="login" class="login"><div class="login-card"><div class="brandmark">✚</div><h1>Incident Management</h1><div class="sub">MSM · Site BPN · Sistem pencatatan dan pemantauan insiden</div>
+<form id="loginForm"><div class="field"><label>USERNAME</label><input id="loginUser" autocomplete="username" required value="msm"></div><div class="field"><label>PASSWORD</label><input id="loginPass" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">Masuk ke Dashboard</button></form><div class="hint">Akses awal: username <b>msm</b> · password <b>spartan2027</b></div></div></div>
+<div id="app" class="app hidden">
+<aside class="sidebar"><div class="logo"><div class="company-logo-wrap"><img class="company-logo" src="data:image/webp;base64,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" alt="Logo PT Meta Sedaya Mineral"></div><div><strong>MSM INCIDENT</strong></div></div>
+<div class="navlabel">WORKSPACE</div><div class="nav"><button class="active" data-page="dashboard"><span>▦</span> Dashboard</button><button data-page="database"><span>▤</span> Database Insiden</button><button data-page="entry"><span>＋</span> Input Insiden</button><button data-page="rtp"><span>◷</span> Monitoring RTP</button><button data-page="barging"><span>▰</span> Rasio Tongkang</button></div>
+<div class="navlabel">PREFERENCES</div><div class="nav"><button data-page="settings"><span>⚙</span> Pengaturan Akun</button><button data-page="config"><span>☷</span> Konfigurasi Form</button></div>
+<div class="sidebottom">PT META SEDAYA MINERAL<br>Incident Monitoring System<br><span id="recordCount">0 data tersimpan</span></div></aside>
+<main class="main"><header class="topbar"><div class="crumb">MSM / <b id="crumb">Dashboard</b></div><div class="userbox"><div class="avatar">M</div><span id="who">msm</span><button class="mutedbtn" id="logout">Keluar</button></div></header>
+<div class="content">
+<section id="page-dashboard">
+<div class="pagehead"><div><h1>Dashboard Incident YTD</h1><p>Ringkasan kinerja insiden Site BPN · Tahun 2026</p></div><div class="actions"><button class="secondary" onclick="downloadJSON()">Backup Data</button><button class="primary" onclick="showPage('entry')">＋ Input Insiden</button></div></div>
+<div class="filters"><select id="filterDataCategory"><option value="all">Semua Data (Internal & Eksternal)</option><option>Internal</option><option>Eksternal</option><option>Belum dikategorikan</option></select><select id="filterSite"><option value="all">Semua Site</option><option>BPN</option><option>KPI</option></select><select id="filterYear"><option value="all">Semua Tahun</option><option>2026</option><option>2025</option><option>2024</option></select><select id="filterDept"><option value="all">Semua Departemen</option></select><select id="filterType"><option value="all">Semua Klasifikasi</option></select><select id="filterShift"><option value="all">Semua Shift</option><option>Day Shift</option><option>Night Shift</option></select><input id="filterFrom" type="date" title="Tanggal mulai"><input id="filterTo" type="date" title="Tanggal akhir"><input id="filterSearch" class="search" placeholder="Cari lokasi, unit, atau deskripsi…"></div>
+<div class="cards" id="statCards"></div>
+<div class="panel" style="margin-bottom:16px">
+<h3>RESUME UNIT</h3><div class="desc">Jumlah insiden berdasarkan kategori unit · otomatis mengikuti filter Site dan periode</div>
+<div id="unitResume" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"></div>
+</div>
+<div class="grid">
+<div class="panel span-8"><h3>Tren Insiden Bulanan</h3><div class="desc">Jumlah kejadian berdasarkan bulan</div><div class="chart"><canvas id="monthlyChart"></canvas></div></div>
+<div class="panel span-4"><h3>Klasifikasi Insiden</h3><div class="desc">Distribusi jenis kejadian</div><div class="chart"><canvas id="typeChart"></canvas></div><div class="legend" id="typeLegend"></div></div>
+<div class="panel span-6"><h3>Insiden Berdasarkan Departemen</h3><div class="desc">Jumlah kejadian per departemen</div><div class="chart"><canvas id="deptChart"></canvas></div></div>
+<div class="panel span-6"><h3>Insiden Berdasarkan Unit</h3><div class="desc">Kontribusi jenis unit yang terlibat</div><div class="chart"><canvas id="unitChart"></canvas></div></div>
+<div class="panel span-6"><h3>Berdasarkan Shift</h3><div class="desc">Perbandingan waktu kerja</div><div class="chart"><canvas id="shiftChart"></canvas></div></div>
+<div class="panel span-6"><h3>Berdasarkan Lama Kerja</h3><div class="desc">Masa kerja pekerja saat insiden</div><div class="chart"><canvas id="tenureChart"></canvas></div></div>
+<div class="panel span-6"><h3>Potensi Keparahan</h3><div class="desc">Distribusi tingkat potensi keparahan</div><div class="chart"><canvas id="severityChart"></canvas></div><div class="legend" id="severityLegend"></div></div>
+<div class="panel span-6"><h3>Tindakan Tidak Aman</h3><div class="desc">Frekuensi tindakan tidak aman yang tercatat</div><div class="chart"><canvas id="unsafeActsChart"></canvas></div></div>
+<div class="panel span-6"><h3>Kondisi Tidak Aman</h3><div class="desc">Frekuensi kondisi tidak aman yang tercatat</div><div class="chart"><canvas id="unsafeConditionsChart"></canvas></div></div>
+<div class="panel span-6"><h3>Faktor Pribadi</h3><div class="desc">Frekuensi faktor pribadi yang tercatat</div><div class="chart"><canvas id="personalFactorsChart"></canvas></div></div>
+<div class="panel span-6"><h3>Faktor Pekerjaan</h3><div class="desc">Frekuensi faktor pekerjaan yang tercatat</div><div class="chart"><canvas id="jobFactorsChart"></canvas></div></div>
+<div class="panel span-12"><h3>Insiden Terbaru</h3><div class="desc">Lima catatan terakhir yang masuk dalam filter</div><div class="tablewrap"><table><thead><tr><th>Jenis Data</th><th>Site</th><th>Tanggal</th><th>ID</th><th>Klasifikasi</th><th>Departemen</th><th>Unit</th><th>Lokasi</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+</div></section>
+<section id="page-database" class="hidden"><div class="pagehead"><div><h1>Database Insiden</h1><p>Kelola seluruh catatan insiden yang tersimpan pada perangkat ini.</p></div><div class="actions"><button class="secondary" onclick="exportCSV()">Export CSV</button><button class="secondary" onclick="downloadJSON()">Backup JSON</button><button class="primary" onclick="showPage('entry')">＋ Tambah Data</button></div></div>
+<div class="filters"><select id="dbDataCategory"><option value="all">Semua Data (Internal & Eksternal)</option><option>Internal</option><option>Eksternal</option><option>Belum dikategorikan</option></select><input id="dbSearch" class="search" placeholder="Cari ID, tanggal, departemen, unit, lokasi…"><select id="dbType"><option value="all">Semua klasifikasi</option></select><select id="dbDept"><option value="all">Semua departemen</option></select></div>
+<div class="panel"><div class="tablewrap"><table><thead><tr><th>Jenis Data</th><th>Nomor Insiden</th><th>ID Sistem</th><th>Tanggal</th><th>Klasifikasi</th><th>Departemen</th><th>Unit</th><th>Lokasi</th><th>Shift</th><th>Aksi</th></tr></thead><tbody id="dbRows"></tbody></table></div><div id="dbEmpty" class="empty hidden">Belum ada data insiden. Klik “Tambah Data” untuk mulai mengisi.</div></div></section>
+<section id="page-entry" class="hidden"><div class="pagehead"><div><h1 id="entryTitle">Input Insiden Baru</h1><p>Isi informasi kejadian secara lengkap dan akurat. Pilih Site BPN/KPI dan lengkapi semua kolom bertanda * sebelum menyimpan.</p></div></div><div class="panel"><form id="incidentForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="sectiontitle">A. Informasi Kejadian</div>
+<div class="field"><label>Nomor Insiden *</label><input id="incidentNo" required placeholder="Contoh: INC-BPN-2026-001"></div><div class="field"><label>Jenis Data *</label><select id="dataCategory" required><option value="">Pilih jenis data</option><option value="Internal">Internal</option><option value="Eksternal">Eksternal</option></select></div><div class="field"><label>Site *</label><select id="site" required><option value="">Pilih site</option><option>BPN</option><option>KPI</option></select></div><div class="field"><label>Tanggal Kejadian *</label><input type="date" id="date" required></div><div class="field"><label>Waktu Kejadian *</label><input type="time" id="time" required></div><div class="field"><label>Shift *</label><select id="shift" required><option value="">Pilih shift</option><option>Day Shift</option><option>Night Shift</option></select></div>
+<div class="field"><label>Klasifikasi Insiden *</label><select id="type" required><option value="">Pilih klasifikasi</option><option>Fatality</option><option>Lost Time Injury (LTI)</option><option>Medical Treatment Injury (MTI)</option><option>Minor Injury</option><option>Property Damage</option><option>Nearmiss</option><option>Potential Environment Issue</option></select></div>
+<div class="field"><label>Departemen / Manajemen *</label><select id="dept" required><option value="">Pilih departemen</option><option>Produksi</option><option>Plant</option><option>HSE</option><option>Engineering</option><option>Logistik</option><option>HCGS</option><option>Manajemen</option><option> lainnya</option></select></div>
+<div class="field"><label>Lokasi Kejadian *</label><input id="location" placeholder="Contoh: Hauling Road PIT 2" required></div>
+<div class="sectiontitle">B. Pekerja dan Unit</div>
+<div class="field"><label>Nama / ID Pekerja</label><input id="worker" placeholder="Nama atau nomor pekerja"></div><div class="field"><label>Jabatan</label><select id="role"><option value="">Pilih jabatan</option><option>Operator</option><option>Driver</option><option>Mekanik</option><option>Group Leader</option><option>Pengawas</option><option>Staff</option><option>Lainnya</option></select></div><div class="field"><label>Lama Kerja</label><select id="tenure"><option value="">Pilih masa kerja</option><option>0–3 Bulan</option><option>3–6 Bulan</option><option>6–12 Bulan</option><option>1–2 Tahun</option><option>2–4 Tahun</option><option>>4 Tahun</option></select></div>
+<div class="field"><label>Jenis Unit</label><select id="unit"><option value="">Pilih jenis unit</option><option>Excavator</option><option>Dump Truck</option><option>Grader</option><option>Compactor</option><option>Bulldozer</option><option>Unit Support</option><option>Light Vehicle</option><option>Other</option><option>Non-unit</option></select></div><div class="field"><label>Nomor Unit</label><input id="unitNo" placeholder="Contoh: DT-016"></div><div class="field"><label>Aktivitas Saat Kejadian</label><select id="activity"><option value="">Pilih aktivitas</option><option>Hauling Ore</option><option>Hauling OB</option><option>Loading Ore</option><option>Loading OB</option><option>Land Clearing</option><option>Maintenance</option><option>Parkir</option><option>Perjalanan</option><option>Pembukaan Jalan</option><option>Service Unit</option><option>Lainnya</option></select></div>
+<div class="sectiontitle">C. Dampak dan Analisis</div>
+<div class="field"><label>Jenis Cedera / Dampak</label><select id="injury"><option value="">Pilih jenis dampak</option><option>Tidak ada cedera</option><option>Luka ringan</option><option>Memerlukan perawatan medis</option><option>Kehilangan waktu kerja</option><option>Kerusakan aset</option><option>Dampak lingkungan</option></select></div><div class="field"><label>Hari Hilang Pekerja</label><input type="number" min="0" id="lostWorker" value="0"></div><div class="field"><label>Hari Hilang Alat</label><input type="number" min="0" id="lostAsset" value="0"></div>
+<div class="field"><label>Biaya Kerusakan (Rp)</label><input type="number" min="0" id="cost" value="0"></div><div class="field"><label>Jumlah Barging Ore</label><input type="number" min="0" id="bargingOre" value="0"></div><div class="field"><label>Jumlah Tongkang</label><input type="number" min="0" id="bargeCount" value="0"></div><div class="field"><label>Potensi Keparahan</label><select id="potential"><option value="">Pilih potensi</option><option>Low</option><option>Medium</option><option>High</option></select></div><div class="field"><label>Status Tindak Lanjut</label><select id="status"><option>Open</option><option>On Progress</option><option>Closed</option></select></div>
+
+<div class="sectiontitle">D. Faktor Penyebab (Opsional)</div>
+<div class="field wide"><label>Tindakan Tidak Aman</label><div id="unsafeActsGroup" class="multi-entry-list"></div><button type="button" class="secondary add-entry-btn" onclick="addFactorRow('unsafeActs')">＋ Tambah Tindakan Tidak Aman</button></div>
+<div class="field wide"><label>Kondisi Tidak Aman</label><div id="unsafeConditionsGroup" class="multi-entry-list"></div><button type="button" class="secondary add-entry-btn" onclick="addFactorRow('unsafeConditions')">＋ Tambah Kondisi Tidak Aman</button></div>
+<div class="field wide"><label>Faktor Pribadi</label><div id="personalFactorsGroup" class="multi-entry-list"></div><button type="button" class="secondary add-entry-btn" onclick="addFactorRow('personalFactors')">＋ Tambah Faktor Pribadi</button></div>
+<div class="field wide"><label>Faktor Pekerjaan</label><div id="jobFactorsGroup" class="multi-entry-list"></div><button type="button" class="secondary add-entry-btn" onclick="addFactorRow('jobFactors')">＋ Tambah Faktor Pekerjaan</button></div>
+<div class="field wide"><label>Dokumentasi Insiden (Opsional)</label><input id="incidentDocs" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.mp4" multiple><small class="sub">Dokumentasi dapat ditambahkan saat input atau edit insiden. Tidak wajib diisi. Maksimal 10 MB per file.</small><div id="incidentExistingDocs" class="sub" style="margin-top:7px"></div></div>
+<div id="customIncidentFields" class="wide formgrid"></div><div class="field wide"><label>Deskripsi Kronologi *</label><textarea id="description" required placeholder="Jelaskan kronologi kejadian secara singkat, faktual, dan berurutan…"></textarea></div>
+
+</div><div class="formactions"><button type="button" class="mutedbtn" onclick="showPage('database')">Batal</button><button class="primary" type="submit">Simpan Data Insiden</button></div></form></div></section>
+
+<section id="page-rtp" class="hidden">
+<div class="pagehead"><div><h1>Dashboard Monitoring RTP</h1><p>Satu nomor registrasi atau nomor insiden dapat memiliki beberapa RTP. Setiap RTP dipantau terpisah berdasarkan PIC, due date, dan status · Site BPN & KPI</p></div><div class="actions"><button class="secondary" onclick="exportRTPCSV()">Export CSV RTP</button><button class="secondary" onclick="backupRTPJSON()">Backup RTP JSON</button><button class="primary" onclick="openRTPForm()">＋ Tambah RTP</button></div></div>
+<div class="filters"><select id="rtpSiteFilter"><option value="all">Semua Site</option><option>BPN</option><option>KPI</option></select><select id="rtpDeptFilter"><option value="all">Semua Departemen</option></select><select id="rtpStatusFilter"><option value="all">Semua Status</option><option>Open</option><option>Close</option></select><input type="date" id="rtpFrom" title="Tanggal mulai"><input type="date" id="rtpTo" title="Tanggal akhir"><input id="rtpSearch" class="search" placeholder="Cari nomor registrasi, insiden, unit, temuan, PIC…"></div>
+<div class="cards" id="rtpCards"></div>
+<div class="grid">
+<div class="panel span-12"><h3>RTP per Departemen</h3><div class="desc">Total, Open, Close, dan Overdue berdasarkan departemen</div><div class="chart"><canvas id="rtpDeptChart"></canvas></div></div>
+<div class="panel span-6"><h3>Persentase Penyelesaian RTP</h3><div class="desc">Proporsi RTP Close dan Open</div><div class="chart"><canvas id="rtpStatusChart"></canvas></div></div>
+<div class="panel span-6"><h3>RTP Berdasarkan Site</h3><div class="desc">Perbandingan jumlah RTP BPN dan KPI</div><div class="chart"><canvas id="rtpSiteChart"></canvas></div></div>
+<div class="panel span-12"><h3>Daftar Monitoring RTP</h3><div class="desc">Ubah status RTP setelah tindakan diverifikasi. RTP yang melewati due date otomatis ditandai overdue. Tersedia ekspor CSV dan backup JSON.</div><div class="tablewrap"><table><thead><tr><th>Nomor Registrasi</th><th>Nomor Unit</th><th>ID RTP</th><th>Site</th><th>Tanggal</th><th>Nama RTP</th><th>Departemen PIC</th><th>PIC</th><th>Due Date</th><th>Status</th><th>Dokumentasi</th><th>Aksi</th></tr></thead><tbody id="rtpRows"></tbody></table></div><div id="rtpEmpty" class="empty hidden">Belum ada RTP. Tambahkan data untuk memulai monitoring.</div></div>
+</div></section>
+<section id="page-barging" class="hidden">
+<div class="pagehead"><div><h1>Monitoring Rasio Tongkang</h1><p>Rekapitulasi kegiatan barging ore berdasarkan site dan periode.</p></div><div class="actions"><button class="secondary" onclick="exportBarging()">Export CSV Tongkang</button><button class="secondary" onclick="backupBargingJSON()">Backup Tongkang JSON</button><button class="primary" onclick="openBargingForm()">＋ Input Data Barging</button></div></div>
+<div class="filters"><select id="bargeSiteFilter"><option value="all">Semua Site</option><option>BPN</option><option>KPI</option></select><input type="date" id="bargeFrom"><input type="date" id="bargeTo"></div>
+<div class="cards" id="bargeCards"></div>
+<div class="panel"><h3>Data Barging</h3><div class="desc">Rasio tongkang dihitung dari total barging ore dibagi jumlah tongkang. Tersedia ekspor CSV dan backup JSON.</div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Site</th><th>Jumlah Barging Ore</th><th>Jumlah Tongkang</th><th>Rasio</th><th>Aksi</th></tr></thead><tbody id="bargeRows"></tbody></table></div><div id="bargeEmpty" class="empty hidden">Belum ada data kegiatan barging.</div></div>
+</section>
+<section id="page-config" class="hidden">
+<div class="pagehead"><div><h1>Konfigurasi Formulir</h1><p>Atur pertanyaan tambahan dan pilihan dropdown pada formulir input insiden.</p></div></div>
+<div class="grid">
+<div class="panel span-6"><h3>Tambah Pertanyaan Formulir</h3><div class="desc">Pertanyaan yang dibuat akan muncul pada formulir input insiden.</div><form id="customFieldForm"><div class="field"><label>Nama Pertanyaan</label><input id="customLabel" required placeholder="Contoh: Kondisi cuaca"></div><div class="field"><label>Tipe Isian</label><select id="customType"><option value="text">Jawaban singkat</option><option value="number">Angka</option><option value="date">Tanggal</option><option value="select">Pilihan dropdown</option></select></div><div class="field"><label>Pilihan (pisahkan dengan koma, khusus dropdown)</label><input id="customOptions" placeholder="Cerah, Hujan, Mendung"></div><div class="field"><label>Wajib diisi?</label><select id="customRequired"><option value="no">Tidak</option><option value="yes">Ya</option></select></div><button class="primary">＋ Tambahkan Pertanyaan</button></form></div>
+<div class="panel span-6"><h3>Daftar Pertanyaan Tambahan</h3><div class="desc">Pertanyaan dapat dihapus dari formulir. Data lama yang sudah tersimpan tetap ada.</div><div id="customFieldList"></div></div>
+<div class="panel span-12"><h3>Kelola Pilihan Dropdown Bawaan</h3><div class="desc">Edit daftar pilihan untuk Site, Departemen, Jabatan, Jenis Unit, Aktivitas, dan Klasifikasi Insiden. Pisahkan setiap pilihan dengan koma.</div><div id="dropdownConfig"></div><button class="primary" onclick="saveDropdownConfig()">Simpan Pilihan Dropdown</button></div>
+</div></section>
+
+<section id="page-settings" class="hidden"><div class="pagehead"><div><h1>Pengaturan Akun</h1><p>Ubah kredensial untuk akses ke sistem.</p></div></div><div class="panel" style="max-width:600px"><div class="note">Akun awal menggunakan username <b>msm</b> dan password <b>spartan2027</b>. Segera ganti password awal. Versi ini menyimpan akun secara lokal di browser dan belum menggunakan server autentikasi.</div><form id="settingsForm"><div class="field"><label>Username Baru</label><input id="newUsername" required></div><div class="field"><label>Password Saat Ini</label><input id="currentPassword" type="password" required></div><div class="field"><label>Password Baru</label><input id="newPassword" type="password" minlength="8" placeholder="Minimal 8 karakter" required></div><div class="field"><label>Konfirmasi Password Baru</label><input id="confirmPassword" type="password" minlength="8" required></div><button class="primary">Simpan Perubahan Akun</button></form></div>
+<div class="panel" style="max-width:600px;margin-top:15px"><h3>Manajemen Data</h3><p class="desc">Data disimpan di browser/perangkat ini. Gunakan backup untuk memindahkan data.</p><div class="actions"><button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup JSON</button><button class="danger" onclick="clearAll()">Hapus Semua Data</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></div></section>
+</div></main></div>
+<div id="modal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2>Detail Insiden</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<div id="rtpModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="rtpModalTitle">Tambah RTP</h2><button class="close" onclick="closeRTPForm()">✕</button></div><form id="rtpForm"><input type="hidden" id="rtpEditId"><div class="formgrid">
+<div class="field"><label>Nomor Registrasi *</label><input id="rtpRegistrationNo" required placeholder="Contoh: REG-HSE-2026-001"><small class="sub">Nomor registrasi yang sama boleh dipakai untuk beberapa RTP.</small></div><div class="field"><label>Nomor Unit</label><input id="rtpUnitNo" placeholder="Contoh: DT-016"></div><div class="field"><label>Site *</label><select id="rtpSite" required><option value="">Pilih site</option><option>BPN</option><option>KPI</option></select></div>
+<div class="field"><label>Tanggal RTP *</label><input id="rtpDate" type="date" required></div><div class="field"><label>Due Date *</label><input id="rtpDue" type="date" required></div>
+<div class="field wide"><label>Nama RTP / Rencana Tindak Perbaikan *</label><input id="rtpTitle" required placeholder="Contoh: Perbaikan rambu dan pengendalian kecepatan hauling road"></div><div class="field"><label>Departemen / Manajemen PIC *</label><select id="rtpDept" required><option value="">Pilih departemen</option><option>Produksi</option><option>Plant</option><option>HSE</option><option>Engineering</option><option>Logistik</option><option>HCGS</option><option>Manajemen</option></select></div>
+<div class="field"><label>PIC / Penanggung Jawab *</label><input id="rtpPIC" required></div>
+ <div class="field wide hidden" id="rtpDocsField"><label>Dokumentasi Tambahan RTP (opsional)</label><input id="rtpDocs" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" multiple><small class="sub">Dokumentasi dapat ditambahkan saat mengedit RTP. Tidak wajib diisi. Maksimal 5 MB per file.</small><div id="rtpExistingDocs" class="sub" style="margin-top:7px"></div></div><div class="field"><label>Status</label><select id="rtpStatus"><option>Open</option><option>Close</option></select></div>
+
+</div><div class="formactions"><button type="button" class="mutedbtn" onclick="closeRTPForm()">Batal</button><button class="primary">Simpan RTP</button></div></form></div></div>
+<div id="bargeModal" class="modalback hidden"><div class="modal" style="max-width:560px"><div class="modalhead"><h2>Input Data Barging</h2><button class="close" onclick="closeBargingForm()">✕</button></div><form id="bargeForm"><input type="hidden" id="bargeEditId"><div class="field"><label>Tanggal *</label><input id="bargeDate" type="date" required></div><div class="field"><label>Site *</label><select id="bargeSite" required><option value="">Pilih site</option><option>BPN</option><option>KPI</option></select></div><div class="field"><label>Jumlah Barging Ore *</label><input id="bargeOre" type="number" min="0" required></div><div class="field"><label>Jumlah Tongkang *</label><input id="bargeCountInput" type="number" min="0" required></div><div class="note">Rasio tongkang = jumlah barging ore ÷ jumlah tongkang. Jika jumlah tongkang 0, rasio ditampilkan sebagai 0.</div><div class="formactions"><button type="button" class="mutedbtn" onclick="closeBargingForm()">Batal</button><button class="primary">Simpan Data</button></div></form></div></div>
+<script>
+const KEY='msm_incidents_v1', AUTH='msm_auth_v1', SESSION='msm_session_v1', RTPKEY='msm_rtp_v1', BARGEKEY='msm_barging_v1', CFGKEY='msm_custom_fields_v1', OPTKEY='msm_dropdown_options_v1';
+function readStore(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(e){console.warn('Data lokal tidak dapat dibaca:',key,e);return fallback}}
+let rtps=readStore(RTPKEY,[]), barging=readStore(BARGEKEY,[]), customFields=readStore(CFGKEY,[]), dropdownOptions=readStore(OPTKEY,{});
+if(!Array.isArray(rtps))rtps=[];if(!Array.isArray(barging))barging=[];if(!Array.isArray(customFields))customFields=[];if(!dropdownOptions||typeof dropdownOptions!=='object')dropdownOptions={};
+const defaults={username:'msm',password:'spartan2027'};
+let incidents=readStore(KEY,[]), auth=readStore(AUTH,null)||defaults;if(!Array.isArray(incidents))incidents=[];
+const $=id=>document.getElementById(id), val=id=>$(id).value;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(incidents));$('recordCount').textContent=incidents.length+' data tersimpan';return true}catch(e){console.error(e);toast('Gagal menyimpan data. Periksa ruang penyimpanan browser dan jangan tutup halaman.');return false}}
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function login(){ applyDropdownOptions(); $('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=auth.username;$('newUsername').value=auth.username;renderAll(); }
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if(val('loginUser')===auth.username&&val('loginPass')===auth.password){localStorage.setItem(SESSION,'1');login()}else toast('Username atau password tidak sesuai.')});
+$('logout').onclick=()=>{localStorage.removeItem(SESSION);$('app').classList.add('hidden');$('login').classList.remove('hidden');$('loginPass').value=''};
+if(localStorage.getItem(SESSION)==='1')login();
+function showPage(p){['dashboard','database','entry','settings','rtp','barging','config'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('crumb').textContent={dashboard:'Dashboard',database:'Database Insiden',entry:'Input Insiden',settings:'Pengaturan Akun',rtp:'Monitoring RTP',barging:'Rasio Tongkang',config:'Konfigurasi Form'}[p];if(p==='database')renderDB();if(p==='dashboard')renderDash();if(p==='rtp')renderRTP();if(p==='barging')renderBarging();if(p==='config')renderConfig();}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+const getFiltered=()=>{let category=$('filterDataCategory')?.value||'all',site=$('filterSite').value,year=$('filterYear').value,dept=$('filterDept').value,type=$('filterType').value,shift=$('filterShift').value,from=$('filterFrom').value,to=$('filterTo').value,q=$('filterSearch').value.toLowerCase();return incidents.filter(x=>(category==='all'||(x.dataCategory||'Belum dikategorikan')===category)&&(site==='all'||x.site===site)&&(!from||x.date>=from)&&(!to||x.date<=to)&&(year==='all'||x.date?.startsWith(year))&&(dept==='all'||x.dept===dept)&&(type==='all'||x.type===type)&&(shift==='all'||x.shift===shift)&&(!q||[x.location,x.unitNo,x.description,x.id,x.incidentNo].join(' ').toLowerCase().includes(q)))};
+['filterDataCategory','filterSite','filterYear','filterDept','filterType','filterShift','filterFrom','filterTo','filterSearch'].forEach(id=>$(id).addEventListener('input',renderDash));
+function unique(field){return [...new Set(incidents.map(x=>x[field]).filter(Boolean))].sort()}
+function fillSelect(id,values,label){let el=$(id),v=el.value;el.innerHTML=`<option value="all">${label}</option>`+values.map(x=>`<option>${esc(x)}</option>`).join('');el.value=values.includes(v)?v:'all'}
+function renderAll(){save();renderCustomIncidentFields();fillSelect('filterDept',unique('dept'),'Semua Departemen');fillSelect('filterType',unique('type'),'Semua Klasifikasi');fillSelect('dbDept',unique('dept'),'Semua departemen');fillSelect('dbType',unique('type'),'Semua klasifikasi');renderDash();renderDB()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stat(label,num,foot,ico,tint){return `<div class="stat" style="--tint:${tint}"><span class="ico">${ico}</span><div class="label">${label}</div><div class="num">${num}</div><div class="foot">${foot}</div></div>`}
+function renderDash(){if($('page-dashboard').classList.contains('hidden'))return;let d=getFiltered(),sum=f=>d.reduce((a,x)=>a+(Number(x[f])||0),0),count=t=>d.filter(x=>x.type===t).length;
+$('statCards').innerHTML=stat('TOTAL KEJADIAN',d.length,'Jumlah seluruh catatan insiden','▦','#eaf2fc')+stat('HARI HILANG PEKERJA',sum('lostWorker'),'Akumulasi lost work days','◷','#fff3e5')+stat('HARI HILANG ALAT',sum('lostAsset'),'Akumulasi downtime alat','⚙','#eaf8f1')+stat('TOTAL BIAYA KERUSAKAN','Rp '+sum('cost').toLocaleString('id-ID'),'Akumulasi biaya kerusakan aset','◆','#fff0f1');
+
+let unitCategories=[
+['Excavator','🚜'],['Dump Truck','🚚'],['Grader','🚧'],['Compactor','🚜'],
+['Bulldozer','🚜'],['Other','⚙️'],['Unit Support','🚐'],['Light Vehicle','🚙'],['🚢']
+];
+$('unitResume').innerHTML=unitCategories.map(([name,icon])=>{
+let n=d.filter(x=>x.unit===name).length;
+return `<div class="unit-resume-card"><div class="unit-icon">${icon}</div><div class="unit-name">${esc(name)}</div><div class="unit-value">${n}</div></div>`;
+}).join('');
+let months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let md=months.map((m,i)=>d.filter(x=>Number(x.date?.slice(5,7))===i+1).length);
+barChart('monthlyChart',months,md,'#3474c5');barChart('deptChart',groupCount(d,'dept').keys,groupCount(d,'dept').vals,'#1786a8');barChart('unitChart',groupCount(d,'unit').keys,groupCount(d,'unit').vals,'#5a78c6');barChart('shiftChart',['Day Shift','Night Shift'],['Day Shift','Night Shift'].map(s=>d.filter(x=>x.shift===s).length),'#d58a31');barChart('tenureChart',['0–3 bln','3–6 bln','6–12 bln','1–2 thn','2–4 thn','>4 thn'],['0–3 Bulan','3–6 Bulan','6–12 Bulan','1–2 Tahun','2–4 Tahun','>4 Tahun'].map(t=>d.filter(x=>x.tenure===t).length),'#2b8b70');
+let severity=['Low','Medium','High'],severityColors=['#2b8b70','#d58a31','#c83e4d'];
+let severityVals=severity.map(v=>d.filter(x=>x.potential===v).length);
+donut('severityChart',severityVals,severityColors);
+$('severityLegend').innerHTML=severity.map((v,i)=>`<span><i class="dot" style="background:${severityColors[i]}"></i>${v}: ${severityVals[i]}</span>`).join('');
+function factorCounts(key){
+ let counts={};d.forEach(x=>(Array.isArray(x[key])?x[key]:[]).forEach(v=>{let label=String(v||'').trim();if(label)counts[label]=(counts[label]||0)+1}));
+ return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);
+}
+horizontalBarChart('unsafeActsChart',factorCounts('unsafeActs'),'#c56a37');
+horizontalBarChart('unsafeConditionsChart',factorCounts('unsafeConditions'),'#b85b5b');
+horizontalBarChart('personalFactorsChart',factorCounts('personalFactors'),'#5278b8');
+horizontalBarChart('jobFactorsChart',factorCounts('jobFactors'),'#8a6ab4');
+
+let types=['Fatality','Lost Time Injury (LTI)','Medical Treatment Injury (MTI)','Minor Injury','Property Damage','Nearmiss','Potential Environment Issue'];let colors=['#252d3b','#c83e4d','#e45d65','#d8891c','#eab308','#19a36b','#1683a0'];donut('typeChart',types.map(t=>d.filter(x=>x.type===t).length),colors);$('typeLegend').innerHTML=types.map((t,i)=>`<span><i class="dot" style="background:${colors[i]}"></i>${t}: ${d.filter(x=>x.type===t).length}</span>`).join('');
+$('recentRows').innerHTML=d.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(x=>`<tr><td>${esc(x.dataCategory||"Belum dikategorikan")}</td><td>${esc(x.site||"-")}</td><td>${esc(x.date)}</td><td>${esc(x.incidentNo||x.id)}</td><td>${esc(x.type)}</td><td>${esc(x.dept)}</td><td>${esc(x.unitNo||x.unit||'-')}</td><td>${esc(x.location)}</td><td><span class="pill ${x.status==='Closed'?'green':x.status==='Open'?'red':'orange'}">${esc(x.status)}</span></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Belum ada data untuk ditampilkan.</td></tr>';
+}
+function groupCount(d,k){let m={};d.forEach(x=>{let a=x[k]||'Tidak diisi';m[a]=(m[a]||0)+1});let entries=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);return {keys:entries.map(x=>x[0]),vals:entries.map(x=>x[1])}}
+function setupCanvas(id){let c=$(id),r=c.getBoundingClientRect(),ratio=window.devicePixelRatio||1;c.width=Math.max(300,r.width)*ratio;c.height=Math.max(160,r.height)*ratio;let ctx=c.getContext('2d');ctx.scale(ratio,ratio);return {ctx,w:c.width/ratio,h:c.height/ratio}}
+function barChart(id,labels,values,color){let {ctx,w,h}=setupCanvas(id);ctx.clearRect(0,0,w,h);let left=34,bottom=42,top=12,right=8,plotW=w-left-right,plotH=h-top-bottom,max=Math.max(1,...values),step=max<=5?1:Math.ceil(max/4);ctx.font='10px Arial';ctx.fillStyle='#8490a2';ctx.strokeStyle='#e9eef4';ctx.lineWidth=1;for(let v=0;v<=max;v+=step){let y=top+plotH-v/max*plotH;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(v,left-22,y+3)}let slot=plotW/Math.max(labels.length,1),bw=Math.min(34,slot*.56);values.forEach((v,i)=>{let bh=v/max*plotH,x=left+i*slot+(slot-bw)/2,y=top+plotH-bh;ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,bw,Math.max(0,bh),[4,4,0,0]);ctx.fill();ctx.fillStyle='#344258';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText(v,x+bw/2,Math.max(10,y-5));ctx.fillStyle='#65738a';ctx.font='9px Arial';let lab=labels[i];if(lab.length>12)lab=lab.slice(0,11)+'…';ctx.fillText(lab,x+bw/2,h-20)});ctx.textAlign='left'}
+function horizontalBarChart(id,entries,color){
+ let {ctx,w,h}=setupCanvas(id);ctx.clearRect(0,0,w,h);
+ if(!entries.length){ctx.fillStyle='#8b96a8';ctx.textAlign='center';ctx.font='12px Arial';ctx.fillText('Belum ada data',w/2,h/2);return}
+ let left=Math.min(190,w*.48),right=30,top=12,bottom=10,rowH=Math.max(24,(h-top-bottom)/entries.length),max=Math.max(1,...entries.map(e=>e[1])),plotW=w-left-right;
+ ctx.font='10px Arial';entries.forEach(([label,value],i)=>{
+  let y=top+i*rowH,barW=value/max*plotW;
+  ctx.fillStyle='#65738a';ctx.textAlign='right';
+  let text=label.length>30?label.slice(0,28)+'…':label;ctx.fillText(text,left-8,y+rowH*.62);
+  ctx.fillStyle='#edf1f6';ctx.fillRect(left,y+rowH*.22,plotW,Math.max(8,rowH*.48));
+  ctx.fillStyle=color;ctx.fillRect(left,y+rowH*.22,barW,Math.max(8,rowH*.48));
+  ctx.fillStyle='#344258';ctx.textAlign='left';ctx.font='bold 10px Arial';ctx.fillText(String(value),Math.min(w-18,left+barW+5),y+rowH*.62);ctx.font='10px Arial';
+ });
+ ctx.textAlign='left';
+}
+
+function donut(id,values,colors){let {ctx,w,h}=setupCanvas(id);ctx.clearRect(0,0,w,h);let total=values.reduce((a,b)=>a+b,0),cx=w/2,cy=h/2,r=Math.min(w,h)*.34,inner=r*.62,start=-Math.PI/2;if(!total){ctx.fillStyle='#8b96a8';ctx.textAlign='center';ctx.font='12px Arial';ctx.fillText('Belum ada data',cx,cy);return}values.forEach((v,i)=>{if(!v)return;let end=start+v/total*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,start,end);ctx.arc(cx,cy,inner,end,start,true);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();start=end});ctx.fillStyle='#1c2d46';ctx.textAlign='center';ctx.font='bold 25px Arial';ctx.fillText(total,cx,cy+3);ctx.font='10px Arial';ctx.fillStyle='#78869b';ctx.fillText('Total insiden',cx,cy+19)}
+function renderDB(){let q=($('dbSearch').value||'').toLowerCase(),cat=$('dbDataCategory').value,t=$('dbType').value,dp=$('dbDept').value;let d=incidents.filter(x=>(cat==='all'||(x.dataCategory||'Internal')===cat)&&(t==='all'||x.type===t)&&(dp==='all'||x.dept===dp)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));$('dbRows').innerHTML=d.map(x=>`<tr><td>${esc(x.dataCategory||"Belum dikategorikan")}</td><td><b>${esc(x.incidentNo||x.id)}</b></td><td>${esc(x.id)}</td><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.dept)}</td><td>${esc(x.unitNo||x.unit||'-')}</td><td>${esc(x.location)}</td><td>${esc(x.shift)}</td><td><button class="secondary" onclick="viewIncident('${x.id}')">Detail</button> <button class="mutedbtn" onclick="editIncident('${x.id}')">Edit</button> <button class="danger" onclick="deleteIncident('${x.id}')">Hapus</button></td></tr>`).join('');$('dbEmpty').classList.toggle('hidden',d.length>0)}
+['dbDataCategory','dbSearch','dbType','dbDept'].forEach(id=>$(id).addEventListener('input',renderDB));
+function resetForm(){ $('incidentForm').reset();renderCustomIncidentFields();resetIncidentFactors();$('editId').value='';$('lostWorker').value=0;$('lostAsset').value=0;$('cost').value=0;$('entryTitle').textContent='Input Insiden Baru';}
+
+const INCIDENT_DOC_DB='MSM_HSE_INCIDENT_DOCS';
+function openIncidentDocDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(INCIDENT_DOC_DB,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('docs'))db.createObjectStore('docs',{keyPath:'id'});};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error||new Error('Database dokumentasi tidak dapat dibuka.'));
+ });
+}
+async function saveIncidentDocFile(incidentId,file){
+ if(file.size>10*1024*1024)throw new Error('File '+file.name+' melebihi batas 10 MB.');
+ const db=await openIncidentDocDB();
+ return new Promise((resolve,reject)=>{
+  const id='DOC-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  const tx=db.transaction('docs','readwrite');
+  tx.objectStore('docs').put({id,incidentId,name:file.name,type:file.type||'application/octet-stream',blob:file,createdAt:new Date().toISOString()});
+  tx.oncomplete=()=>{db.close();resolve({id,name:file.name,type:file.type||'application/octet-stream'});};
+  tx.onerror=()=>{db.close();reject(tx.error||new Error('Gagal menyimpan dokumentasi.'));};
+ });
+}
+async function downloadIncidentDoc(docId){
+ const db=await openIncidentDocDB();
+ const doc=await new Promise((resolve,reject)=>{
+  const tx=db.transaction('docs','readonly'),req=tx.objectStore('docs').get(docId);
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+ db.close();
+ if(!doc){toast('File dokumentasi tidak ditemukan di browser ini.');return;}
+ const url=URL.createObjectURL(doc.blob),a=document.createElement('a');
+ a.href=url;a.download=doc.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function incidentDocsMarkup(x){
+ const docs=Array.isArray(x.docs)?x.docs:[];
+ return docs.length?docs.map(d=>`<button type="button" class="secondary" onclick="downloadIncidentDoc('${d.id}')">↓ ${esc(d.name)}</button>`).join(' '):'<span class="sub">Belum ada dokumentasi.</span>';
+}
+const factorGroups={
+ unsafeActs:{id:'unsafeActsGroup',label:'Tindakan Tidak Aman'},
+ unsafeConditions:{id:'unsafeConditionsGroup',label:'Kondisi Tidak Aman'},
+ personalFactors:{id:'personalFactorsGroup',label:'Faktor Pribadi'},
+ jobFactors:{id:'jobFactorsGroup',label:'Faktor Pekerjaan'}
+};
+function addFactorRow(key,value=''){
+ const cfg=factorGroups[key];if(!cfg)return;
+ const wrap=$(cfg.id);if(!wrap)return;
+ const row=document.createElement('div');row.className='multi-entry-row';
+ const input=document.createElement('input');input.type='text';input.placeholder='Isi '+cfg.label.toLowerCase()+' (opsional)';input.value=value||'';
+ const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Hapus';remove.onclick=()=>row.remove();
+ row.append(input,remove);wrap.appendChild(row);
+}
+function getFactorValues(key){
+ const cfg=factorGroups[key];return cfg?Array.from($(cfg.id).querySelectorAll('input')).map(el=>el.value.trim()).filter(Boolean):[];
+}
+function setFactorValues(key,values=[]){
+ const cfg=factorGroups[key];if(!cfg)return;
+ $(cfg.id).innerHTML='';
+ (Array.isArray(values)&&values.length?values:['']).forEach(v=>addFactorRow(key,v));
+}
+function resetIncidentFactors(){
+ Object.keys(factorGroups).forEach(key=>setFactorValues(key,[]));
+ $('incidentDocs').value='';$('incidentExistingDocs').innerHTML='';
+}
+
+$('incidentForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  if(!$('incidentForm').reportValidity())return;
+  let site=val('site');
+  if(!['BPN','KPI'].includes(site)){toast('Pilih Site BPN atau KPI terlebih dahulu.');$('site').focus();return;}
+  let id=val('editId')||'INC-'+site+'-'+new Date().getFullYear()+'-'+String(Date.now()).slice(-6);
+  let previous=incidents.find(a=>a.id===id)||{};
+  let x={...previous,id};
+  ['incidentNo','dataCategory','site','date','time','shift','type','dept','location','worker','role','tenure','unit','unitNo','activity','injury','lostWorker','lostAsset','cost','bargingOre','bargeCount','potential','status','description'].forEach(k=>x[k]=val(k));
+  Object.keys(factorGroups).forEach(k=>x[k]=getFactorValues(k));
+  x.custom={};
+  customFields.forEach(f=>{let el=$('custom_'+f.id);if(el)x.custom[f.id]=el.value});
+  const selected=[...$('incidentDocs').files];
+  const newDocs=[];
+  for(const file of selected)newDocs.push(await saveIncidentDocFile(id,file));
+  x.docs=[...(previous.docs||[]),...newDocs];
+  let idx=incidents.findIndex(a=>a.id===id);
+  if(idx>=0)incidents[idx]={...incidents[idx],...x};else incidents.push(x);
+  if(!save())return;
+  try{renderAll();}catch(renderError){console.error('Data tersimpan tetapi dashboard gagal diperbarui:',renderError);toast('Data tersimpan. Dashboard perlu dimuat ulang.');}
+  resetForm();showPage('database');
+  toast(idx>=0?'Perubahan insiden berhasil diperbarui.':'Data insiden berhasil disimpan.');
+ }catch(err){console.error('Gagal menyimpan insiden:',err);toast('Input gagal disimpan: '+(err.message||'kesalahan tidak diketahui'));}
+});
+function editIncident(id){let x=incidents.find(a=>a.id===id);if(!x)return;showPage('entry');$('entryTitle').textContent='Edit Data Insiden · '+id;$('editId').value=id;Object.keys(x).forEach(k=>{if($(k)&&!['custom','docs','unsafeActs','unsafeConditions','personalFactors','jobFactors'].includes(k))$(k).value=x[k]??''});if($('dataCategory'))$('dataCategory').value=x.dataCategory||'Internal';renderCustomIncidentFields(x.custom||{});Object.keys(factorGroups).forEach(k=>setFactorValues(k,x[k]||[]));$('incidentDocs').value='';$('incidentExistingDocs').innerHTML='<b>Dokumentasi tersimpan:</b><br>'+incidentDocsMarkup(x);}
+function deleteIncident(id){if(confirm('Hapus data '+id+'? Tindakan ini tidak dapat dibatalkan.')){incidents=incidents.filter(x=>x.id!==id);save();renderAll();toast('Data berhasil dihapus.')}}
+function viewIncident(id){let x=incidents.find(a=>a.id===id);if(!x)return;let labels={incidentNo:'Nomor Insiden',dataCategory:'Jenis Data',date:'Tanggal',time:'Waktu',shift:'Shift',type:'Klasifikasi',dept:'Departemen / Manajemen',location:'Lokasi',worker:'Pekerja',role:'Jabatan',tenure:'Lama kerja',unit:'Jenis unit',unitNo:'Nomor unit',activity:'Aktivitas',injury:'Dampak',lostWorker:'Hari hilang pekerja',lostAsset:'Hari hilang alat',cost:'Biaya kerusakan',potential:'Potensi keparahan',status:'Status',description:'Kronologi'};let factorLabels={unsafeActs:'Tindakan Tidak Aman',unsafeConditions:'Kondisi Tidak Aman',personalFactors:'Faktor Pribadi',jobFactors:'Faktor Pekerjaan'};let factors=Object.entries(factorLabels).map(([k,l])=>`<div class="field wide"><label>${l}</label><div>${(x[k]||[]).length?(x[k]||[]).map(esc).join('<br>'):'-'}</div></div>`).join('');$('modalBody').innerHTML=`<p class="sub"><b>${esc(x.id)}</b></p><div class="formgrid">${Object.entries(labels).map(([k,l])=>`<div class="field ${k==='description'?'wide':''}"><label>${l}</label><div>${esc(x[k]||'-')}</div></div>`).join('')}${factors}<div class="field wide"><label>Dokumentasi Insiden</label><div>${incidentDocsMarkup(x)}</div></div></div><div class="formactions"><button class="primary" onclick="closeModal();editIncident('${x.id}')">Edit Data</button></div>`;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function exportCSV(){let cols=['id','incidentNo','dataCategory','site','date','time','shift','type','dept','location','worker','role','tenure','unit','unitNo','activity','injury','lostWorker','lostAsset','cost','bargingOre','bargeCount','potential','status','description','unsafeActs','unsafeConditions','personalFactors','jobFactors','docs'];let csv=[cols.join(','),...incidents.map(x=>cols.map(k=>'"'+String(Array.isArray(x[k])?x[k].join(' | '):(k==='docs'?(x.docs||[]).map(d=>d.name).join(' | '):(x[k]??''))).replace(/"/g,'""')+'"').join(','))].join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});downloadBlob(blob,'MSM_Incident_Database.csv')}
+function downloadJSON(){downloadBlob(new Blob([JSON.stringify(incidents,null,2)],{type:'application/json'}),'MSM_Incident_Backup.json')}
+function downloadBlob(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('importFile').addEventListener('change',async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{
+  let data=JSON.parse(await f.text());
+  if(Array.isArray(data)){
+   if(confirm('Import '+data.length+' catatan insiden? Data akan digabung berdasarkan ID.')){
+    data.forEach(row=>{if(row&&row.id){let i=incidents.findIndex(old=>old.id===row.id);if(i>=0)incidents[i]={...incidents[i],...row};else incidents.push(row)}});
+    if(save()){renderAll();toast('Backup insiden berhasil diimpor.')}
+   }
+  }else if(data&&data.type==='MSM_RTP_BACKUP'&&Array.isArray(data.records)){
+   if(confirm('Import '+data.records.length+' data RTP? Data akan digabung berdasarkan ID RTP.')){
+    data.records.forEach(row=>{if(row&&row.id){let i=rtps.findIndex(old=>old.id===row.id);if(i>=0)rtps[i]={...rtps[i],...row};else rtps.push(row)}});
+    if(saveRTP()){renderRTP();toast('Backup RTP berhasil diimpor.')}
+   }
+  }else if(data&&data.type==='MSM_BARGING_BACKUP'&&Array.isArray(data.records)){
+   if(confirm('Import '+data.records.length+' data tongkang? Data akan digabung berdasarkan ID.')){
+    data.records.forEach(row=>{if(row&&row.id){let i=barging.findIndex(old=>old.id===row.id);if(i>=0)barging[i]={...barging[i],...row};else barging.push(row)}});
+    if(saveBarging()){renderBarging();toast('Backup tongkang berhasil diimpor.')}
+   }
+  }else throw new Error('Format backup tidak dikenali.');
+ }catch(err){toast(err.message==='Format backup tidak dikenali.'?err.message:'File backup tidak valid.')}
+ e.target.value='';
+});
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();if(val('currentPassword')!==auth.password)return toast('Password saat ini salah.');if(val('newPassword')!==val('confirmPassword'))return toast('Konfirmasi password tidak sama.');auth={username:val('newUsername').trim(),password:val('newPassword')};localStorage.setItem(AUTH,JSON.stringify(auth));$('who').textContent=auth.username;toast('Kredensial akun berhasil diperbarui.')});
+function clearAll(){if(confirm('Yakin menghapus SELURUH database insiden dari browser ini? Ekspor backup terlebih dahulu jika diperlukan.')){incidents=[];save();renderAll();toast('Database dikosongkan.')}}
+window.addEventListener('resize',()=>{if(!$('page-dashboard').classList.contains('hidden'))renderDash();if(!$('page-rtp').classList.contains('hidden'))renderRTP();if(!$('page-barging').classList.contains('hidden'))renderBarging()});
+
+// --- RTP, barging, date filtering, and form configuration ---
+function saveRTP(){try{localStorage.setItem(RTPKEY,JSON.stringify(rtps));return true}catch(e){console.error(e);toast('Gagal menyimpan data RTP di browser.');return false}}
+function saveBarging(){try{localStorage.setItem(BARGEKEY,JSON.stringify(barging));return true}catch(e){console.error(e);toast('Gagal menyimpan data barging di browser.');return false}}
+function isOverdue(x){return x.status==='Open'&&x.due&&x.due<new Date().toISOString().slice(0,10)}
+function rtpFiltered(){let site=$('rtpSiteFilter')?.value||'all',dept=$('rtpDeptFilter')?.value||'all',status=$('rtpStatusFilter')?.value||'all',from=$('rtpFrom')?.value||'',to=$('rtpTo')?.value||'',q=($('rtpSearch')?.value||'').toLowerCase();return rtps.filter(x=>(site==='all'||x.site===site)&&(dept==='all'||x.dept===dept)&&(status==='all'||x.status===status)&&(!from||x.date>=from)&&(!to||x.date<=to)&&(!q||JSON.stringify(x).toLowerCase().includes(q)))}
+function renderRTP(){let d=rtpFiltered(),open=d.filter(x=>x.status==='Open').length,close=d.filter(x=>x.status==='Close').length,over=d.filter(isOverdue).length,total=d.length,pct=total?Math.round(close/total*100):0;
+$('rtpCards').innerHTML=stat('TOTAL RTP',total,'Seluruh rencana tindak perbaikan','▤','#eaf2fc')+stat('RTP OPEN',open,'Menunggu penyelesaian','◷','#fff0f1')+stat('RTP CLOSE',close,'Telah ditutup / diverifikasi','✓','#eaf8f1')+stat('RTP OVERDUE',over,'Open melewati due date','!','#fff3e5');
+let deps=[...new Set(d.map(x=>x.dept))];barChart('rtpDeptChart',deps, deps.map(dep=>d.filter(x=>x.dept===dep).length),'#6eaa4b');donut('rtpStatusChart',[close,open],['#18a65c','#e32727']);barChart('rtpSiteChart',['BPN','KPI'],['BPN','KPI'].map(s=>d.filter(x=>x.site===s).length),'#e0a800');
+$('rtpRows').innerHTML=d.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td><b>${esc(x.registrationNo||'-')}</b></td><td>${esc(x.unitNo||'-')}</td><td>${esc(x.id)}</td><td>${esc(x.site)}</td><td>${esc(x.date)}</td><td>${esc(x.title||x.finding)}</td><td>${esc(x.dept)}</td><td>${esc(x.pic)}</td><td>${esc(x.due)} ${isOverdue(x)?'<span class="pill red">OVERDUE</span>':''}</td><td><span class="pill ${x.status==='Close'?'green':isOverdue(x)?'red':'orange'}">${esc(x.status)}</span></td><td>${renderRTPDocs(x)}</td><td><button class="secondary" onclick="toggleRTP('${x.id}')">${x.status==='Open'?'Close RTP':'Reopen'}</button> <button class="mutedbtn" onclick="editRTP('${x.id}')">Edit</button> <button class="danger" onclick="deleteRTP('${x.id}')">Hapus</button></td></tr>`).join('');
+$('rtpEmpty').classList.toggle('hidden',d.length>0);
+let ds=[...new Set(rtps.map(x=>x.dept).filter(Boolean))];$('rtpDeptFilter').innerHTML='<option value="all">Semua Departemen</option>'+ds.map(x=>`<option>${esc(x)}</option>`).join('');
+}
+
+
+function exportRTPCSV(){
+ const rows=[['ID RTP','Nomor Registrasi','Nomor Unit','Site','Tanggal RTP','Nama RTP','Departemen / Manajemen PIC','PIC','Due Date','Status','Dokumentasi']];
+ rtpFiltered().forEach(x=>rows.push([x.id,x.registrationNo||'',x.unitNo||'',x.site||'',x.date||'',x.title||'',x.dept||'',x.pic||'',x.due||'',x.status||'',(x.docs||[]).map(d=>d.name).join(' | ')]));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'MSM_RTP_Monitoring.csv');
+}
+function backupRTPJSON(){
+ const payload={exportedAt:new Date().toISOString(),type:'MSM_RTP_BACKUP',version:1,records:rtps};
+ downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'MSM_RTP_Backup.json');
+}
+function backupBargingJSON(){
+ const payload={exportedAt:new Date().toISOString(),type:'MSM_BARGING_BACKUP',version:1,records:barging};
+ downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'MSM_Tongkang_Backup.json');
+}
+
+function renderRTPDocs(x){
+  const docs=Array.isArray(x.docs)?x.docs:[];
+  if(!docs.length)return '<span class="sub">-</span>';
+  return docs.map((f,i)=>`<a href="${f.data}" download="${esc(f.name)}" target="_blank" rel="noopener">${esc(f.name||('Dokumen '+(i+1)))}</a>`).join('<br>');
+}
+function readRTPFiles(files){
+  return Promise.all([...files].map(file=>new Promise((resolve,reject)=>{
+    if(file.size>5*1024*1024){reject(new Error('Ukuran file '+file.name+' melebihi batas 5 MB.'));return;}
+    const reader=new FileReader();
+    reader.onload=()=>resolve({name:file.name,type:file.type,data:reader.result});
+    reader.onerror=()=>reject(new Error('Gagal membaca file '+file.name+'.'));
+    reader.readAsDataURL(file);
+  })));
+}
+
+function openRTPForm(){ $('rtpForm').reset();$('rtpEditId').value='';$('rtpDate').value=new Date().toISOString().slice(0,10);$('rtpDocsField').classList.add('hidden');$('rtpExistingDocs').innerHTML='';$('rtpModalTitle').textContent='Tambah RTP';$('rtpModal').classList.remove('hidden')}
+function closeRTPForm(){$('rtpModal').classList.add('hidden')}
+$('rtpForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+  const id=val('rtpEditId')||'RTP-'+val('rtpSite')+'-'+String(Date.now()).slice(-6);
+  const previous=rtps.find(a=>a.id===id)||{};
+  const addedFiles=await readRTPFiles($('rtpDocs').files);
+  const x={...previous,id,registrationNo:val('rtpRegistrationNo').trim(),unitNo:val('rtpUnitNo').trim(),site:val('rtpSite'),date:val('rtpDate'),due:val('rtpDue'),dept:val('rtpDept'),pic:val('rtpPIC'),status:val('rtpStatus'),title:val('rtpTitle'),docs:[...(previous.docs||[]),...addedFiles]};
+  const i=rtps.findIndex(a=>a.id===id);
+  if(i>=0)rtps[i]=x;else rtps.push(x);
+  if(!saveRTP())return;
+  closeRTPForm();renderRTP();
+  toast(i>=0?'Perubahan RTP dan dokumentasi berhasil disimpan.':'Data RTP berhasil disimpan.');
+ }catch(err){toast(err.message||'Dokumentasi gagal diproses.');}
+});
+function editRTP(id){let x=rtps.find(a=>a.id===id);if(!x)return;openRTPForm();$('rtpModalTitle').textContent='Edit RTP · '+id;Object.entries({rtpEditId:'id',rtpRegistrationNo:'registrationNo',rtpUnitNo:'unitNo',rtpSite:'site',rtpDate:'date',rtpDue:'due',rtpDept:'dept',rtpPIC:'pic',rtpStatus:'status',rtpTitle:'title'}).forEach(([el,k])=>$(el).value=x[k]||'');$('rtpDocsField').classList.remove('hidden');$('rtpExistingDocs').innerHTML=(x.docs&&x.docs.length)?'<b>Dokumentasi tersimpan:</b><br>'+renderRTPDocs(x):'Belum ada dokumentasi. Unggah jika diperlukan.'}
+function toggleRTP(id){let x=rtps.find(a=>a.id===id);if(!x)return;x.status=x.status==='Open'?'Close':'Open';x.updatedAt=new Date().toISOString();saveRTP();renderRTP();toast('Status RTP diperbarui menjadi '+x.status+'.')}
+function deleteRTP(id){if(confirm('Hapus RTP '+id+'?')){rtps=rtps.filter(x=>x.id!==id);saveRTP();renderRTP();toast('RTP dihapus.')}}
+['rtpSiteFilter','rtpDeptFilter','rtpStatusFilter','rtpFrom','rtpTo','rtpSearch'].forEach(id=>$(id)?.addEventListener('input',renderRTP));
+function openBargingForm(){ $('bargeForm').reset();$('bargeEditId').value='';$('bargeDate').value=new Date().toISOString().slice(0,10);$('bargeModal').classList.remove('hidden')}
+function closeBargingForm(){$('bargeModal').classList.add('hidden')}
+$('bargeForm').addEventListener('submit',e=>{e.preventDefault();let id=val('bargeEditId')||'BRG-'+String(Date.now()).slice(-7),x={id,date:val('bargeDate'),site:val('bargeSite'),ore:Number(val('bargeOre')),barges:Number(val('bargeCountInput'))};let i=barging.findIndex(a=>a.id===id);if(i>=0)barging[i]=x;else barging.push(x);if(!saveBarging())return;closeBargingForm();renderBarging();toast('Data barging tersimpan.')});
+function bargeFiltered(){let site=$('bargeSiteFilter').value,from=$('bargeFrom').value,to=$('bargeTo').value;return barging.filter(x=>(site==='all'||x.site===site)&&(!from||x.date>=from)&&(!to||x.date<=to))}
+function renderBarging(){let d=bargeFiltered(),ore=d.reduce((a,x)=>a+x.ore,0),count=d.reduce((a,x)=>a+x.barges,0),ratio=count?ore/count:0;$('bargeCards').innerHTML=stat('TOTAL BARGING ORE',ore.toLocaleString('id-ID'),'Akumulasi barging ore','▰','#eaf2fc')+stat('TOTAL TONGKANG',count,'Akumulasi tongkang','▤','#eaf8f1')+stat('RASIO TONGKANG',ratio.toFixed(2),'Barging ore ÷ jumlah tongkang','∕','#fff3e5')+stat('JUMLAH CATATAN',d.length,'Data operasional tercatat','▦','#f0edff');
+$('bargeRows').innerHTML=d.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.site)}</td><td>${x.ore.toLocaleString('id-ID')}</td><td>${x.barges.toLocaleString('id-ID')}</td><td><b>${x.barges?(x.ore/x.barges).toFixed(2):'0.00'}</b></td><td><button class="mutedbtn" onclick="editBarging('${x.id}')">Edit</button> <button class="danger" onclick="deleteBarging('${x.id}')">Hapus</button></td></tr>`).join('');$('bargeEmpty').classList.toggle('hidden',d.length>0)}
+['bargeSiteFilter','bargeFrom','bargeTo'].forEach(id=>$(id)?.addEventListener('input',renderBarging));
+function editBarging(id){let x=barging.find(a=>a.id===id);if(!x)return;openBargingForm();$('bargeEditId').value=id;$('bargeDate').value=x.date;$('bargeSite').value=x.site;$('bargeOre').value=x.ore;$('bargeCountInput').value=x.barges}
+function deleteBarging(id){if(confirm('Hapus data barging ini?')){barging=barging.filter(x=>x.id!==id);saveBarging();renderBarging()}}
+function exportBarging(){let rows=[['Tanggal','Site','Jumlah Barging Ore','Jumlah Tongkang','Rasio'],...bargeFiltered().map(x=>[x.date,x.site,x.ore,x.barges,x.barges?x.ore/x.barges:0])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'MSM_Rasio_Tongkang.csv')}
+function renderCustomIncidentFields(values={}){$('customIncidentFields').innerHTML=customFields.map(f=>{let req=f.required?'required':'';let control=f.type==='select'?`<select id="custom_${f.id}" ${req}><option value="">Pilih ${esc(f.label)}</option>${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="custom_${f.id}" type="${f.type}" ${req}>`;return `<div class="field"><label>${esc(f.label)}${f.required?' *':''}</label>${control}</div>`}).join('');customFields.forEach(f=>{if($('custom_'+f.id))$('custom_'+f.id).value=values[f.id]||''})}
+$('customFieldForm').addEventListener('submit',e=>{e.preventDefault();let type=val('customType'),opts=val('customOptions').split(',').map(x=>x.trim()).filter(Boolean);if(type==='select'&&!opts.length)return toast('Masukkan minimal satu pilihan dropdown.');customFields.push({id:'cf'+Date.now(),label:val('customLabel').trim(),type,options:opts,required:val('customRequired')==='yes'});localStorage.setItem(CFGKEY,JSON.stringify(customFields));$('customFieldForm').reset();renderConfig();renderCustomIncidentFields();toast('Pertanyaan baru ditambahkan.')});
+function renderConfig(){$('customFieldList').innerHTML=customFields.map(f=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0"><div><b style="font-size:12px">${esc(f.label)}</b><div class="sub">${esc(f.type)} · ${f.required?'Wajib':'Opsional'} ${f.type==='select'?'· '+f.options.map(esc).join(', '):''}</div></div><button class="danger" onclick="removeCustomField('${f.id}')">Hapus</button></div>`).join('')||'<div class="empty">Belum ada pertanyaan tambahan.</div>';
+let defs={site:['BPN','KPI'],dept:['Produksi','Plant','HSE','Engineering','Logistik','HCGS','Manajemen'],role:['Operator','Driver','Mekanik','Group Leader','Pengawas','Staff','Lainnya'],unit:['Excavator','Dump Truck','Grader','Compactor','Bulldozer','Unit Support','Light Vehicle','Other','Non-unit'],activity:['Hauling Ore','Hauling OB','Loading Ore','Loading OB','Land Clearing','Maintenance','Parkir','Perjalanan','Pembukaan Jalan','Service Unit','Lainnya'],type:['Fatality','Lost Time Injury (LTI)','Medical Treatment Injury (MTI)','Minor Injury','Property Damage','Nearmiss','Potential Environment Issue']};$('dropdownConfig').innerHTML=Object.entries(defs).map(([k,arr])=>`<div class="field"><label>${k.toUpperCase()}</label><input data-options="${k}" value="${esc((dropdownOptions[k]||arr).join(', '))}"></div>`).join('')}
+function saveDropdownConfig(){document.querySelectorAll('[data-options]').forEach(el=>dropdownOptions[el.dataset.options]=el.value.split(',').map(x=>x.trim()).filter(Boolean));localStorage.setItem(OPTKEY,JSON.stringify(dropdownOptions));applyDropdownOptions();toast('Pilihan dropdown diperbarui.')}
+function applyDropdownOptions(){let map={site:'site',dept:'dept',role:'role',unit:'unit',activity:'activity',type:'type'};Object.entries(map).forEach(([k,id])=>{let el=$(id);if(!el)return;let opts=dropdownOptions[k];if(!opts)return;let current=el.value,first=el.options[0]?.outerHTML||'<option value="">Pilih</option>';el.innerHTML=first+opts.map(x=>`<option>${esc(x)}</option>`).join('');if(opts.includes(current))el.value=current})}
+function removeCustomField(id){if(confirm('Hapus pertanyaan ini dari formulir?')){customFields=customFields.filter(f=>f.id!==id);localStorage.setItem(CFGKEY,JSON.stringify(customFields));renderConfig();renderCustomIncidentFields()}}
+
+
+// V5 reliability patch: defensive rendering and storage recovery
+function renderCustomIncidentFields(values={}){
+  const safeFields=Array.isArray(customFields)?customFields.filter(f=>f&&typeof f==='object'&&f.id&&f.label):[];
+  $('customIncidentFields').innerHTML=safeFields.map(f=>{
+    const options=Array.isArray(f.options)?f.options:[];
+    const req=f.required?'required':'';
+    const control=f.type==='select'
+      ? `<select id="custom_${esc(f.id)}" ${req}><option value="">Pilih ${esc(f.label)}</option>${options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`
+      : `<input id="custom_${esc(f.id)}" type="${['text','number','date'].includes(f.type)?f.type:'text'}" ${req}>`;
+    return `<div class="field"><label>${esc(f.label)}${f.required?' *':''}</label>${control}</div>`;
+  }).join('');
+  safeFields.forEach(f=>{const el=$('custom_'+f.id);if(el)el.value=(values&&values[f.id])||''});
+}
+function applyDropdownOptions(){
+  const map={site:'site',dept:'dept',role:'role',unit:'unit',activity:'activity',type:'type'};
+  Object.entries(map).forEach(([k,id])=>{
+    const el=$(id),raw=dropdownOptions&&dropdownOptions[k];
+    if(!el||!Array.isArray(raw)||!raw.length)return;
+    const current=el.value,first=el.options[0]?.outerHTML||'<option value="">Pilih</option>';
+    el.innerHTML=first+raw.map(x=>`<option>${esc(x)}</option>`).join('');
+    if(raw.includes(current))el.value=current;
+  });
+}
+function renderAll(){
+  try{
+    if(!Array.isArray(incidents))incidents=[];
+    if(!Array.isArray(customFields))customFields=[];
+    save();
+    renderCustomIncidentFields();
+    fillSelect('filterDept',unique('dept'),'Semua Departemen');
+    fillSelect('filterType',unique('type'),'Semua Klasifikasi');
+    fillSelect('dbDept',unique('dept'),'Semua departemen');
+    fillSelect('dbType',unique('type'),'Semua klasifikasi');
+    $('page-dashboard').classList.remove('hidden');
+    renderDash();
+    renderDB();
+  }catch(err){
+    console.error('Dashboard render error:',err);
+    try{$('statCards').innerHTML=stat('TOTAL KEJADIAN',incidents.length,'Data insiden tersimpan','▦','#eaf2fc')}catch(_){}
+    try{$('unitResume').innerHTML='<div class="desc">Data tersimpan. Beberapa grafik gagal dimuat; muat ulang halaman untuk mencoba kembali.</div>'}catch(_){}
+    toast('Data sudah tersimpan, tetapi tampilan dashboard mengalami kendala: '+(err.message||'kesalahan tampilan'));
+  }
+}
+function login(){
+  try{applyDropdownOptions()}catch(err){console.warn('Pilihan dropdown dilewati:',err)}
+  $('login').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('who').textContent=auth.username;
+  $('newUsername').value=auth.username;
+  $('page-dashboard').classList.remove('hidden');
+  renderAll();
+}
+window.addEventListener('error',e=>{
+  console.error('MSM app error:',e.error||e.message);
+  const msg=(e.message||'Kesalahan aplikasi').slice(0,160);
+  try{toast('Terjadi kendala tampilan: '+msg)}catch(_){}
+});
+window.addEventListener('unhandledrejection',e=>{
+  console.error('MSM async error:',e.reason);
+  try{toast('Proses aplikasi gagal. Silakan muat ulang halaman.')}catch(_){}
+});
+
+</script></body></html>
